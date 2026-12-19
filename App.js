@@ -1,14 +1,25 @@
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Crypto from "expo-crypto";
 import { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import Sortable from "react-native-sortables";
-import InputContainer from "../components/InputContainer";
-import Task from "../components/Task";
-import { colors, sizing } from "../constants";
+import InputContainer from "./components/InputContainer";
+import Task from "./components/Task";
+import { colors, sizing } from "./constants";
 
-export default function Index() {
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <TaskList />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+function TaskList() {
   const [tasks, setTasks] = useState([]);
   const scrollableRef = useAnimatedRef();
 
