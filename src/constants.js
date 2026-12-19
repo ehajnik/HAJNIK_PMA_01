@@ -13,14 +13,14 @@ export const colors = {
   danger: "#C44747",
   completed: "#E2E6EB",
   completedBorder: "#D1D5DB",
-} as const;
+};
 
 export const radius = {
   sm: 10,
   md: 14,
   lg: 20,
   pill: 999,
-} as const;
+};
 
 export const sizing = {
   text: 18,
@@ -28,4 +28,4 @@ export const sizing = {
   buttonHeight: 56,
   actionButton: 36,
   icon: 22,
-} as const;
+};

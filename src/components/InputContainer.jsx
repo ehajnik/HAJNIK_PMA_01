@@ -14,11 +14,7 @@ import { colors, radius, sizing } from "../constants";
 const INPUT_MIN_HEIGHT = 120;
 const INPUT_MAX_HEIGHT = 280;
 
-type InputContainerProps = {
-  onAdd: (text: string) => void;
-};
-
-export default function InputContainer({ onAdd }: InputContainerProps) {
+export default function InputContainer({ onAdd }) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [isFocused, setIsFocused] = useState(false);

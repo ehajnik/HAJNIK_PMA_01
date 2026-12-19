@@ -3,36 +3,27 @@ import { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Sortable, {
-  type SortableGridDragEndParams,
-  type SortableGridRenderItem,
-} from "react-native-sortables";
+import Sortable from "react-native-sortables";
 import InputContainer from "../components/InputContainer";
 import Task from "../components/Task";
 import { colors, sizing } from "../constants";
 
-type TaskItem = {
-  id: string;
-  text: string;
-  completed: boolean;
-};
-
 export default function Index() {
-  const [tasks, setTasks] = useState<TaskItem[]>([]);
-  const scrollableRef = useAnimatedRef<Animated.FlatList<string>>();
+  const [tasks, setTasks] = useState([]);
+  const scrollableRef = useAnimatedRef();
 
-  function handleDeleteTask(id: string) {
+  function handleDeleteTask(id) {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   }
 
-  function handleAddTask(text: string) {
+  function handleAddTask(text) {
     setTasks((prevTasks) => [
       ...prevTasks,
       { id: Crypto.randomUUID(), text, completed: false },
     ]);
   }
 
-  function handleCompleteTask(id: string) {
+  function handleCompleteTask(id) {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task,
@@ -40,14 +31,11 @@ export default function Index() {
     );
   }
 
-  const handleDragEnd = useCallback(
-    ({ data }: SortableGridDragEndParams<TaskItem>) => {
-      setTasks(data);
-    },
-    [],
-  );
+  const handleDragEnd = useCallback(({ data }) => {
+    setTasks(data);
+  }, []);
 
-  const renderTask = useCallback<SortableGridRenderItem<TaskItem>>(
+  const renderTask = useCallback(
     ({ item }) => (
       <Task
         {...item}

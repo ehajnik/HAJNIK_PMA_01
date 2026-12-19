@@ -3,21 +3,13 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Sortable from "react-native-sortables";
 import { colors, radius, sizing } from "../constants";
 
-type TaskProps = {
-  id: string;
-  text: string;
-  completed: boolean;
-  onDelete: (id: string) => void;
-  onComplete: (id: string) => void;
-};
-
 export default function Task({
   id,
   text,
   completed,
   onDelete,
   onComplete,
-}: TaskProps) {
+}) {
   return (
     <View style={[styles.task, completed && styles.taskCompleted]}>
       <Sortable.Handle>
